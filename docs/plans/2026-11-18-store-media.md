@@ -42,10 +42,12 @@ Release-ready media for the store page (Steam sizes, usable for itch.io too):
 6. `bash tools/media/trailer.sh store_media` (v1). v2 with content numbers: `bash tools/media/trailer.sh store_media assets/audio/music_boss.wav tools/media/trailer_v2.txt trailer_v2`; needs `extra/questbook.png` and `extra/journal.png` (main menu with `--questbook` / `--journal`, same capture flags as select_map) and `extra/districts.png` (2x2 grid of `extra/district_*.png` from `"$G" --path . --fixed-fps 60 res://tools/media/district_shot.tscn -- --no-save --open-all --lang=en --capture --capture-size=3840x2160 --out=<extra dir>`).
    Numbers on the v2 cards come from data/*.json, rounded down (chains 173 -> 150+, 29 chains with 3+ steps, longest 8, bosses 158, enemies 251, legendaries 48, charms 30, artifacts 29, 47 maps x 20 min); update make_cards.py STATS when content changes.
 
+v3 (current): same edit as v2 from shots re-recorded with human-like steering: `bash tools/media/trailer.sh store_media assets/audio/music_boss.wav tools/media/trailer_v3.txt trailer_v3`.
+
 Notes: Godot's own `--write-movie` shrinks to 2/3 of the screen (1280x720 on a
 1080p monitor), so the game saves frames itself (`--capture-frames`,
 `--capture-size`). Capture flags: `--capture`, `--no-hud`, `--cam-zoom=F`,
-`--crowd=F`, `--no-numbers`; menus stay menus with `--capture*` / `--lang=`.
+`--crowd=F`, `--no-numbers`; with `--capture` (or `--human`) the bot steers like a player (reaction time, turn rate: player.gd `_humanize`); menus stay menus with `--capture*` / `--lang=`.
 
 ## Risks
 - Bot plays "ugly" (corners, random walking) → scripted camera path / bot hints for capture.

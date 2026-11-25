@@ -105,6 +105,13 @@ var instinct: Instinct
 var combos: Array[String] = []
 var _walk_t := 0.0
 var _bot_t := 0.0
+# Store capture (--capture, or --human): the bot steers like a player on a
+# stick, keeping a heading for a moment and turning in curves instead of
+# twitching to every new enemy each frame.
+var _humanlike := "--capture" in GameData.args() or "--human" in GameData.args()
+var _human_dir := Vector2.ZERO
+var _human_goal := Vector2.ZERO
+var _human_hold := 0.0
 
 @onready var weapons: Node = $Weapons
 @onready var camera: Camera2D = $Camera2D
@@ -431,6 +438,8 @@ func _physics_process(delta: float) -> void:
 	match controller:
 		"bot":
 			input = _bot_input(delta)
+			if _humanlike:
+				input = _humanize(input, delta)
 		"follow", "escort":
 			input = _follow_input()
 		_:
@@ -698,6 +707,28 @@ func _bot_input(delta: float) -> Vector2:
 	if target != null and target.position.distance_to(position) > 50.0:
 		return ((target.position - position).normalized() * 0.7 + wander * 0.3).normalized()
 	return wander.normalized()
+
+
+## Reaction time and a turn rate for the bot's wish: a new heading only
+## every ~0.4-0.7 s (sooner for a sharp turn away, as a dodge), small changes
+## ignored, and the cat turns and speeds up in curves.
+func _humanize(wish: Vector2, delta: float) -> Vector2:
+	_human_hold -= delta
+	var sharp := wish != Vector2.ZERO and _human_goal != Vector2.ZERO and wish.dot(_human_goal) < -0.2
+	if _human_hold <= 0.0 or (sharp and _human_hold < 0.25):
+		var small := wish != Vector2.ZERO and _human_goal != Vector2.ZERO and absf(wish.angle_to(_human_goal)) < 0.45
+		if not small:
+			_human_goal = wish
+		_human_hold = randf_range(0.4, 0.7)
+	var speed := _human_dir.length()
+	if _human_goal == Vector2.ZERO:
+		_human_dir = _human_dir.normalized() * move_toward(speed, 0.0, delta * 6.0)
+		return _human_dir
+	var heading := _human_dir.angle() if speed > 0.05 else _human_goal.angle()
+	var turn := clampf(angle_difference(heading, _human_goal.angle()), -5.0 * delta, 5.0 * delta)
+	speed = move_toward(speed, minf(_human_goal.length(), 1.0), delta * 5.0)
+	_human_dir = Vector2.from_angle(heading + turn) * speed
+	return _human_dir
 
 
 func _draw() -> void:

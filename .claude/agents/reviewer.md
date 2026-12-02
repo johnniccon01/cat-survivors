@@ -2,7 +2,7 @@
 name: reviewer
 description: Review (Opus) iba pri VEĽMI rozsiahlych zmenách, ktoré by zahltili hlavný kontext. Bežné review robí hlavný agent sám. Iba číta.
 tools: Read, Grep, Glob, Bash
-model: opus
+model: sonnet
 ---
 
 Robíš review veľkého diffu v hernom repe. Iba čítaš, nič nemeníš.

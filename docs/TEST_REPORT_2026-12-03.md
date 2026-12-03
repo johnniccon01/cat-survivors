@@ -25,3 +25,8 @@ All runs headless (no window, no sound). Split: Claude ran run_checks, strings_c
 
 ## Not covered
 Visual quality of graphics (no screenshots reviewed), real audio, manual feel of menus. Antigravity's first long call timed out (30 min silence) and left an orphaned process; keep its calls short or run them in the background with a log file.
+
+## Update: fixes
+- Stuck enemies fixed: after two detours that end in the same pocket, an enemy is moved back to the edge of the screen (`enemy_manager.gd`, `STUCK_RELOCATE_CYCLES`). stuck_check on STATION, BARRACKS, GARDEN and POLICE_K9: 0 stuck, no script errors. Quick suite: 0 failing.
+- BRUNO_TRIAL:2 is not a game bug: the test bot picks up a heart and the "no_heal" rule fails the quest (as designed).
+- OBSTACLE_COURSE:2 / MOST_WANTED:2: boss quest steps near the bot's damage limit (MOST_WANTED finished at 620 s). Balance left unchanged; the test limit of 360 s is too short for these.

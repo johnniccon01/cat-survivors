@@ -73,6 +73,9 @@ var anchor_t := 0.0
 var corner_along := Vector2.RIGHT
 var detour := Vector2.ZERO
 var detour_t := 0.0
+## Detours in a row that left it in the same spot; the manager then moves it.
+var stuck_cycles := 0
+var stuck_at := Vector2.ZERO
 var is_elite := false
 ## Set when a swarm enemy has run its course; the manager removes it.
 var wants_despawn := false

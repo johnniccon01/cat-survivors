@@ -71,6 +71,7 @@ const STUCK_EVERY := 2.0
 ## Pressed into a corner this long, an enemy walks round it for DETOUR_TIME.
 const CORNER_WAIT := 0.4
 const DETOUR_TIME := 2.4
+const STUCK_RELOCATE_CYCLES := 2
 const STUCK_SAMPLES := 3
 var stuck_check := "--stuck-check" in GameData.args()
 var stuck_found: Array[String] = []
@@ -378,6 +379,19 @@ func _physics_process(delta: float) -> void:
 					enemy.detour_t = DETOUR_TIME
 					detours += 1
 					enemy.detour = _way_round(enemy.position, enemy.corner_along, chase, enemy.radius)
+					# Detours that keep ending in the same spot (the walk away from
+					# the wall is short) count together.
+					if enemy.stuck_cycles == 0 or enemy.position.distance_to(enemy.stuck_at) > 80.0:
+						enemy.stuck_cycles = 0
+						enemy.stuck_at = enemy.position
+					enemy.stuck_cycles += 1
+					# Two detours and still in the same pocket: back on the edge
+					# of the screen, like an enemy that fell far behind.
+					if enemy.stuck_cycles >= STUCK_RELOCATE_CYCLES and not enemy.is_charging() and arena.is_empty():
+						enemy.stuck_cycles = 0
+						enemy.detour_t = 0.0
+						enemy.position = Terrain.fix_spawn(target - (enemy.position - target).normalized() * spawn_radius, target, enemy.radius)
+						enemy.reset_physics_interpolation()
 				enemy.anchor = enemy.position
 				enemy.anchor_t = 0.0
 				enemy.blocked_t = 0.0

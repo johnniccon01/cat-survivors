@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Review (Opus) iba pri VEĽMI rozsiahlych zmenách, ktoré by zahltili hlavný kontext. Bežné review robí hlavný agent sám. Iba číta.
+description: Záložný review (Sonnet) veľkého diffu, iba keď Antigravity review nie je dostupný alebo vráti ANTIGRAVITY_KVOTA. Bežné review robí hlavný agent sám. Iba číta.
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---

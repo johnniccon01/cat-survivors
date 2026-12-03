@@ -14,7 +14,7 @@ Spoločné pravidlá pre všetky AI sú v `AGENTS.md` a `.ai/STUDIO_PROCESS.md`.
 - CLI iných AI (`codex`, `gemini`, `copilot`) dostanú iba úlohu na čítanie alebo review. Nič neupravujú a necommitujú.
 - Výnimka: **Antigravity cez MCP** smie pri `antigravity_artist`, `antigravity_tester` (s `allow_fixes=true`) a `antigravity_task` (`read_only=false`) upravovať súbory zo zadania a spúšťať testy, Blender a Unity (Unity vždy cez `tools/unity_lock.ps1`). `antigravity_review` je vždy iba na čítanie.
 - Antigravity nikdy necommituje. Diff vždy skontroluje a commitne Claude koordinátor.
-- Antigravity používaj výhradne s modelmi **Gemini** (prioritne Neon / Hydrogen, ťažší Gemini len na komplexné 3D/vizuálne posúdenie). Nikdy Claude/Anthropic modely a žiadny fallback na Opus.
+- Antigravity používaj výhradne s modelmi **Gemini** (predvolené Neon High/Medium). Nikdy Claude/Anthropic ani GPT modely a žiadny fallback na Opus. Kvótu stráži bridge (`[Kvóta Gemini | …]`, `antigravity_usage`). Pri `ANTIGRAVITY_KVOTA` platí fallback na Claude podľa bodu L procesu.
 - Na podúlohu max 1 hlavné volanie + max 1 retry (`conversation_id`), výstup max 25–30 riadkov + `súbor:riadok`.
 - Doplnenie alebo opravu k výstupu Antigravity pošli v ďalšom volaní s `conversation_id` z hlavičky jeho odpovede.
 - Pred volaním CLI AI Claude overí, či CLI existuje (`Get-Command codex`). Ak neexistuje, pripraví prompt na skopírovanie.

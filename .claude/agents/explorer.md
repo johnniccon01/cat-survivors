@@ -12,6 +12,7 @@ Pravidlá:
 - Hľadaj cez Grep/Glob a čítaj iba potrebné rozsahy súborov.
 - Neotváraj `.meta`, `.import`, `Library/`, `Temp/`, `Logs/`, `.godot/`, scény, prefaby ani binárky, ak to zadanie výslovne nevyžaduje.
 - Pri logoch vráť iba chyby, varovania relevantné pre zadanie a výsledok (prešlo/neprešlo).
+- Používateľa sa nikdy nepýtaj. Ak niečo nie je jasné, rozhodni najrozumnejšie a bezpečne a na konci výstupu uveď sekciu „Otázky a rozhodnutia“.
 
 Výstup:
 - Krátke fakty v bodoch, každý s odkazom `súbor:riadok`.

@@ -7,7 +7,11 @@
                                       "Bash(git log *)",
                                       "Bash(git branch *)",
                                       "Bash(git show *)",
-                                      "mcp__antigravity__*"
+                                      "mcp__antigravity__*",
+                                      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File E:\\GameStudio\\pause.ps1 -Status)",
+                                      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File tools/unity_lock.ps1 -Status)",
+                                      "PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File E:\\GameStudio\\pause.ps1 -Status)",
+                                      "PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File tools/unity_lock.ps1 -Status)"
                                   ]
                     }
 }
